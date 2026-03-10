@@ -18,3 +18,19 @@ model Video {
   createdAt DateTime
   updatedAt DateTime
 }
+
+model Product {
+  id          String   @id @default(cuid())
+  shopifyId   String   @unique @map("shopify_id")
+  title       String
+  description String
+  vendor      String
+  status      String
+  price       Decimal  @db.Decimal(10, 2)
+  currency    String   @db.VarChar(3)
+  syncedAt    DateTime @map("synced_at")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("products")
+}
