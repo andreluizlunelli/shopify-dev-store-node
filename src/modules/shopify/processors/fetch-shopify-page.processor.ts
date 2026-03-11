@@ -24,7 +24,9 @@ export class FetchShopifyPageProcessor extends WorkerHost {
     const result = await this.fetchAction.execute(job.data.cursor);
 
     if (result.products.length > 0) {
-      await this.processQueue.add(PROCESS_PAGE_JOB, { products: result.products });
+      await this.processQueue.add(PROCESS_PAGE_JOB, {
+        products: result.products,
+      });
     }
 
     if (result.hasNextPage && result.nextCursor) {

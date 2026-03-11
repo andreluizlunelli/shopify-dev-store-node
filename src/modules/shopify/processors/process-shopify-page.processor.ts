@@ -11,6 +11,8 @@ export class ProcessShopifyPageProcessor extends WorkerHost {
   }
 
   async process(job: Job<ProcessPageJobPayload>): Promise<void> {
-    await Promise.all(job.data.products.map((p) => this.upsertAction.execute(p)));
+    await Promise.all(
+      job.data.products.map((p) => this.upsertAction.execute(p)),
+    );
   }
 }

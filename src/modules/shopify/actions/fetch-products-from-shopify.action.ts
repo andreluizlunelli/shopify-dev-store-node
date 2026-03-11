@@ -5,62 +5,69 @@ import { ProductData } from '../dtos/product-data.dto';
 import { ShopifyProductsResponse } from '../infrastructure/shopify-graphql.types';
 
 const PRODUCTS_QUERY = `
-  query GetProducts($cursor: String) {
+  query FetchProducts($cursor: String) {
     products(first: 50, after: $cursor) {
-      edges {
-        cursor
-        node {
-          id
-          title
-          description
-          vendor
-          status
-          variants(first: 1) {
-            edges {
-              node {
-                priceV2 {
-                  amount
-                  currencyCode
+        edges {
+            cursor
+            node {
+                id
+                title
+                description
+                vendor
+                status
+                priceRangeV2 {
+                    minVariantPrice {
+                        amount
+                        currencyCode
+                    }
                 }
-              }
             }
-          }
         }
-      }
-      pageInfo {
-        hasNextPage
-      }
+        pageInfo {
+            hasNextPage
+        }
     }
-  }
+}
 `;
 
 @Injectable()
 export class FetchProductsFromShopify {
-  constructor(@Inject(SHOPIFY_CLIENT) private readonly client: IShopifyClient) {}
+  constructor(
+    @Inject(SHOPIFY_CLIENT) private readonly client: IShopifyClient,
+  ) {}
 
   async execute(cursor: string | null): Promise<{
     products: ProductData[];
     nextCursor: string | null;
     hasNextPage: boolean;
   }> {
-    const result = await this.client.query<ShopifyProductsResponse>(PRODUCTS_QUERY, {
-      cursor: cursor ?? undefined,
-    });
+    const result = await this.client.query<ShopifyProductsResponse>(
+      PRODUCTS_QUERY,
+      {
+        cursor: cursor ?? undefined,
+      },
+    );
+
+    if (!result.data) {
+      throw new Error(
+        'Shopify GraphQL returned no data: ' + JSON.stringify(result),
+      );
+    }
 
     const edges = result.data.products.edges;
     const hasNextPage = result.data.products.pageInfo.hasNextPage;
     const nextCursor = edges.length > 0 ? edges[edges.length - 1].cursor : null;
 
     const products: ProductData[] = edges.map((edge) => {
-      const variant = edge.node.variants.edges[0]?.node;
+      const price = edge.node.priceRangeV2.minVariantPrice;
       return {
         shopifyId: edge.node.id,
         title: edge.node.title,
         description: edge.node.description,
         vendor: edge.node.vendor,
         status: edge.node.status,
-        price: variant?.priceV2.amount ?? '0.00',
-        currency: variant?.priceV2.currencyCode ?? 'USD',
+        price: price?.amount ?? '0.00',
+        currency: price?.currencyCode ?? 'USD',
       };
     });
 

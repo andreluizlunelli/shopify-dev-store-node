@@ -3,22 +3,14 @@ export interface ShopifyMoneyV2 {
   currencyCode: string;
 }
 
-export interface ShopifyProductVariantNode {
-  priceV2: ShopifyMoneyV2;
-}
-
-export interface ShopifyProductVariantEdge {
-  node: ShopifyProductVariantNode;
-}
-
 export interface ShopifyProductNode {
   id: string;
   title: string;
   description: string;
   vendor: string;
   status: string;
-  variants: {
-    edges: ShopifyProductVariantEdge[];
+  priceRangeV2: {
+    minVariantPrice: ShopifyMoneyV2;
   };
 }
 

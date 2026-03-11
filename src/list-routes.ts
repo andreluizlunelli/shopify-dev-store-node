@@ -3,7 +3,9 @@ import { NestExpressApplication } from '@nestjs/platform-express';
 import { AppModule } from './app.module';
 
 async function listRoutes() {
-  const app = await NestFactory.create<NestExpressApplication>(AppModule, { logger: false });
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, {
+    logger: false,
+  });
   await app.init();
 
   const server = app.getHttpServer() as any;
@@ -23,7 +25,9 @@ async function listRoutes() {
         .replace(/\\\//g, '/');
       layer.handle.stack.forEach((subLayer: any) => {
         if (subLayer.route) {
-          const method = Object.keys(subLayer.route.methods).join(', ').toUpperCase();
+          const method = Object.keys(subLayer.route.methods)
+            .join(', ')
+            .toUpperCase();
           console.log(`${method.padEnd(10)} ${basePath}${subLayer.route.path}`);
         }
       });

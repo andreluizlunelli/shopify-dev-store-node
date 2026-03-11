@@ -8,7 +8,11 @@ import { SyncProductsPipeline } from './pipelines/sync-products.pipeline';
 import { FetchShopifyPageProcessor } from './processors/fetch-shopify-page.processor';
 import { ProcessShopifyPageProcessor } from './processors/process-shopify-page.processor';
 import { PrismaService } from '../../prisma.service';
-import { SHOPIFY_CLIENT, SHOPIFY_FETCH_QUEUE, SHOPIFY_PROCESS_QUEUE } from './shopify.constants';
+import {
+  SHOPIFY_CLIENT,
+  SHOPIFY_FETCH_QUEUE,
+  SHOPIFY_PROCESS_QUEUE,
+} from './shopify.constants';
 
 @Module({
   imports: [

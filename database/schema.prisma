@@ -7,18 +7,6 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model Video {
-  id        String   @id
-  title     String
-  description String
-  url       String
-  sizeInKb  Int
-  duration  Int
-  thumbnailUrl String?
-  createdAt DateTime
-  updatedAt DateTime
-}
-
 model Product {
   id          String   @id @default(cuid())
   shopifyId   String   @unique @map("shopify_id")
