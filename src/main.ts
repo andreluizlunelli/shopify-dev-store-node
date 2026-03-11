@@ -13,6 +13,7 @@ async function bootstrap() {
 
   const serverAdapter = new ExpressAdapter();
   serverAdapter.setBasePath('/queues');
+
   createBullBoard({
     queues: [
       new BullMQAdapter(app.get<Queue>(getQueueToken(SHOPIFY_FETCH_QUEUE))),
@@ -20,6 +21,7 @@ async function bootstrap() {
     ],
     serverAdapter,
   });
+
   app.use('/queues', serverAdapter.getRouter());
 
   await app.listen(process.env.PORT ?? 3000);

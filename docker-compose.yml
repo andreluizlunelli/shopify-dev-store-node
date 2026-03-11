@@ -5,7 +5,7 @@ name: 'shopify-dev-store'
 services:
   db:
     image: postgres:15-alpine
-    container_name: recording-db
+    container_name: recording-db-node
     environment:
       - POSTGRES_USER=postgres
       - POSTGRES_PASSWORD=postgres
@@ -16,6 +16,6 @@ services:
 
   redis:
     image: redis:7-alpine
-    container_name: shopify-sync-redis
+    container_name: shopify-sync-redis-node
     ports:
       - '6379:6379'
