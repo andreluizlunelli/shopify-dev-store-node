@@ -5,7 +5,9 @@
       "Bash(cp:*)",
       "Bash(npm run:*)",
       "Bash(node:*)",
-      "Bash(npx prisma:*)"
+      "Bash(npx prisma:*)",
+      "Bash(find /Users/andreluizlunelli/Code/nodejs/shopify-dev-store/src -type f \\\\\\( -name \"*.ts\" -o -name \"*.js\" \\\\\\) 2>/dev/null | head -20)",
+      "Bash(grep -r \"connection\\\\|redis\\\\|Redis\" /Users/andreluizlunelli/Code/nodejs/shopify-dev-store/src --include=\"*.ts\" 2>/dev/null | grep -v node_modules)"
     ]
   }
 }

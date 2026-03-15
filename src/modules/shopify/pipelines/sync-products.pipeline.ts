@@ -1,15 +1,23 @@
 import { Injectable } from '@nestjs/common';
-import { InjectQueue } from '@nestjs/bullmq';
-import { Queue } from 'bullmq';
-import { FETCH_PAGE_JOB, SHOPIFY_FETCH_QUEUE } from '../shopify.constants';
+import { ConfigService } from '@nestjs/config';
+import { SqsService } from '../sqs/sqs.service';
+import { FetchPageJobPayload } from '../dtos/fetch-page-job.dto';
 
 @Injectable()
 export class SyncProductsPipeline {
+  private readonly fetchQueueUrl: string;
+
   constructor(
-    @InjectQueue(SHOPIFY_FETCH_QUEUE) private readonly fetchQueue: Queue,
-  ) {}
+    private readonly sqsService: SqsService,
+    private readonly config: ConfigService,
+  ) {
+    this.fetchQueueUrl = config.getOrThrow('SQS_FETCH_QUEUE_URL');
+  }
 
   async run(): Promise<void> {
-    await this.fetchQueue.add(FETCH_PAGE_JOB, { cursor: null });
+    await this.sqsService.sendMessage<FetchPageJobPayload>(
+      this.fetchQueueUrl,
+      { cursor: null },
+    );
   }
 }
